@@ -1,0 +1,15 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+mdreada
+
+# Test binary and coverage output
+*.test
+*.out
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db

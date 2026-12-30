@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vitela" data-mode="read">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mdreada — A small mark, a clear page.</title>
+  <link rel="icon" type="image/png" href="/assets/brand/mdreada-app-icon.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top 48px Tab & Mode Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="brand-mark-btn" id="btnHomeLogo" title="Library Home">
+          <img id="topbarMark" src="/assets/brand/mdreada-mark.png" alt="mdreada">
+        </button>
+        <div class="tabs-strip" id="tabsStrip"></div>
+        <button class="tab-add-btn" id="btnHomeTab" title="Library Home (Ctrl+H)">+</button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="segmented-control" role="tablist" aria-label="View Mode">
+          <button class="seg-btn active" data-mode="read">Read</button>
+          <button class="seg-btn" data-mode="split">Split</button>
+          <button class="seg-btn" data-mode="raw">Raw</button>
+        </div>
+        <button class="search-pill" id="btnOpenPalette" title="Command Palette (Ctrl+K)">
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="theme-btn" id="btnToggleTheme" title="Toggle Vitela / Tinta Theme (Ctrl+Shift+D)">D</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar (248px in Read/Home, 56px icon rail in Split/Raw) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-full">
+          <div class="sidebar-logo-wrap">
+            <img id="sidebarLogo" src="/assets/brand/mdreada-logo.png" alt="mdreada">
+          </div>
+          <div class="vault-label" id="vaultLabel">VAULT / MDREADA</div>
+          <hr class="hairline">
+          <nav class="file-tree" id="fileTree"></nav>
+          <div class="sidebar-footer">
+            <hr class="hairline">
+            <div class="stats-primary" id="sidebarWords">0 words · 1 min read</div>
+            <div class="stats-secondary">UTF-8 · Markdown GFM</div>
+          </div>
+        </div>
+
+        <div class="sidebar-rail">
+          <button class="rail-btn active" data-rail="read" title="Reader">F</button>
+          <button class="rail-btn" data-rail="search" title="Search (Ctrl+K)">S</button>
+          <button class="rail-btn" data-rail="outline" title="Toggle Outline">O</button>
+          <button class="rail-btn" data-rail="home" title="Library Home">B</button>
+        </div>
+      </aside>
+
+      <!-- Center Content Area -->
+      <main class="main-area" id="mainArea">
+        <!-- Read View -->
+        <section class="read-view" id="readView">
+          <article class="prose-column">
+            <div class="doc-eyebrow" id="docEyebrow">DOCS / ALCALA-GUIDE.MD</div>
+            <div class="prose-body" id="proseBody"></div>
+          </article>
+        </section>
+
+        <!-- Split / Raw Editor View -->
+        <section class="split-view hidden" id="splitView">
+          <div class="raw-pane" id="rawPane">
+            <div class="pane-header">
+              <span>RAW MARKDOWN</span>
+              <span class="save-indicator" id="saveIndicator">Saved</span>
+            </div>
+            <div class="editor-wrap">
+              <div class="line-gutter" id="lineGutter" aria-hidden="true">1</div>
+              <textarea id="rawEditor" spellcheck="false" aria-label="Markdown Editor"></textarea>
+            </div>
+          </div>
+
+          <div class="split-divider" id="splitDivider">
+            <div class="split-grip"></div>
+          </div>
+
+          <div class="preview-pane" id="previewPane">
+            <div class="pane-header">
+              <span>LIVE PREVIEW</span>
+            </div>
+            <div class="preview-scroll" id="previewScroll">
+              <article class="prose-body preview-prose" id="previewBody"></article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Library Home View -->
+        <section class="home-view hidden" id="homeView">
+          <div class="home-inner">
+            <img id="homeLogo" class="home-logo" src="/assets/brand/mdreada-logo.png" alt="mdreada">
+            <h1 class="home-greeting" id="homeGreeting">Good evening.</h1>
+            <p class="home-tagline">A small mark, a clear page. Pick up where you left off.</p>
+
+            <div class="section-eyebrow">RECENT DOCUMENTS</div>
+            <div class="home-grid" id="homeGrid"></div>
+
+            <div class="section-eyebrow">VAULT SUMMARY</div>
+            <div class="vaults-strip" id="vaultsStrip"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Outline Rail (260px, visible in Read mode) -->
+      <aside class="outline-rail" id="outlineRail">
+        <div class="rail-eyebrow">ON THIS PAGE</div>
+        <nav class="toc-list" id="tocList"></nav>
+
+        <hr class="hairline rail-rule">
+        <div class="rail-eyebrow" id="progressLabel">READING PROGRESS 0%</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <hr class="hairline rail-rule">
+        <div class="rail-eyebrow" id="backlinksTitle">BACKLINKS (0)</div>
+        <div class="backlinks-list" id="backlinksList"></div>
+      </aside>
+    </div>
+
+    <!-- Bottom 28px Status Bar (visible in Split & Raw modes) -->
+    <footer class="status-bar hidden" id="statusBar">
+      <div id="statusLeft">Ln 1, Col 1 · UTF-8 · Markdown (GFM) · Sync Scroll: On</div>
+      <div id="statusRight">0 words</div>
+    </footer>
+  </div>
+
+  <!-- Ctrl+K Command Palette Modal -->
+  <div class="palette-scrim hidden" id="paletteScrim" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="palette-modal">
+      <div class="palette-input-row">
+        <span class="palette-prompt">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Search documents or type a command..." autocomplete="off">
+        <button class="esc-badge" id="btnClosePalette">ESC</button>
+      </div>
+      <div class="palette-results" id="paletteResults"></div>
+      <div class="palette-footer">
+        Up / Down to navigate · Enter to open · Esc to close
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
